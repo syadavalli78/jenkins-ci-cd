@@ -8,7 +8,7 @@ pipeline{
     environment{
            APP_NAME = "spring-docker-cicd"
            RELEASE_NO= "1.0.0"
-           DOCKER_USER= "javatechie4u"
+           DOCKER_USER= "syadavalli78"
            IMAGE_NAME= "${DOCKER_USER}"+"/"+"${APP_NAME}"
            IMAGE_TAG= "${RELEASE_NO}-${BUILD_NUMBER}"
     }
@@ -17,7 +17,7 @@ pipeline{
 
         stage("SCM checkout"){
             steps{
-                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/javatechie-devops/jenkins-ci-cd.git']])
+                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/syadavalli78/spring-docker-cicd.git']])
             }
         }
 
@@ -40,7 +40,7 @@ pipeline{
         stage("Deploy Image to Hub"){
             steps{
                 withCredentials([string(credentialsId: 'dp', variable: 'dp')]) {
-                 sh 'docker login -u javatechie4u -p ${dp}'
+                 sh 'docker login -u syadavalli78 -p ${dp}'
                  sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
                 }
             }
