@@ -1,5 +1,5 @@
-FROM openjdk:17
+FROM eclipse-temurin:21-jre
 WORKDIR /appContainer
-COPY ./target/jenkinsCiCd.jar /appContainer
+COPY ./target/SpringDockerCiCd.jar /appContainer
 EXPOSE 8282
-CMD ["java","-jar","jenkinsCiCd.jar"]
+CMD ["java","-jar","SpringDockerCiCd.jar"]
