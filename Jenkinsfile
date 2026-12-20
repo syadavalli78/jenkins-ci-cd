@@ -58,7 +58,7 @@ pipeline{
         <p>Build Number: ${BUILD_NUMBER}</p>
         <p>Check the <a href="${BUILD_URL}">console output</a>.</p>
     </body>
-</html>''', mimeType: 'text/html', replyTo: 'javatechie.learning@gmail.com', subject: 'Pipeline Status : ${BUILD_NUMBER}', to: 'javatechie.learning@gmail.com'
+</html>''', mimeType: 'text/html', replyTo: 'syadavalli4java@gmail.com', subject: 'Pipeline Status : ${BUILD_NUMBER}', to: 'syadavalli4java@gmail.com'
 
         }
     }
