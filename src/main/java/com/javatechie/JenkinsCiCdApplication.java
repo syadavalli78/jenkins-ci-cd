@@ -24,5 +24,5 @@ public class JenkinsCiCdApplication {
         SpringApplication.run(JenkinsCiCdApplication.class, args);
     }
 
-    
+
 }
