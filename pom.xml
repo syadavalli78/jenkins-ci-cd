@@ -1,52 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<<<<<<< HEAD
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-=======
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
->>>>>>> 4730523cd9884e35177ca42cdc8f5912f045de41
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-
-
-
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.2.3</version>
-		<relativePath/>
+		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-
 	<groupId>com.javatechie</groupId>
-	<artifactId>spring-docker-cicd</artifactId>
+	<artifactId>jenkins-ci-cd</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-
 	<packaging>jar</packaging>
-
-	<name>spring-docker-cicd</name>
-
+	<name>jenkins-ci-cd</name>
 	<description>Demonstrate Jenkins CI &amp; CD</description>
-
 	<properties>
 		<java.version>21</java.version>
 	</properties>
-
 	<dependencies>
-
-		<!-- Spring Boot Web with Embedded Tomcat -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
-		<!-- Lombok -->
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 			<optional>true</optional>
 		</dependency>
-
-		<!-- Spring Boot Testing -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-tomcat</artifactId>
+			<scope>provided</scope>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -56,16 +42,10 @@
 	</dependencies>
 
 	<build>
-
-		<finalName>SpringDockerCiCd</finalName>
-
 		<plugins>
-
-			<!-- Spring Boot Maven Plugin -->
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
-
 				<configuration>
 					<excludes>
 						<exclude>
@@ -74,11 +54,10 @@
 						</exclude>
 					</excludes>
 				</configuration>
-
 			</plugin>
-
 		</plugins>
-
+		<finalName>jenkinsCiCd</finalName>
 	</build>
 
 </project>
+
