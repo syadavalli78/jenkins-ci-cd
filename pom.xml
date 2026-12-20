@@ -16,9 +16,11 @@
 	<groupId>com.javatechie</groupId>
 	<artifactId>spring-docker-cicd</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+
 	<packaging>jar</packaging>
 
 	<name>spring-docker-cicd</name>
+
 	<description>Demonstrate Jenkins CI &amp; CD</description>
 
 	<properties>
