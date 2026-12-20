@@ -1,65 +1,96 @@
-pipeline{
+
+pipeline {
 
     agent any
-    tools{
+
+    tools {
         maven "maven"
     }
 
-    environment{
-           APP_NAME = "spring-docker-cicd"
-           RELEASE_NO= "1.0.2"
-           DOCKER_USER= "syadavalli78"
-           IMAGE_NAME= "${DOCKER_USER}"+"/"+"${APP_NAME}"
-           IMAGE_TAG= "${RELEASE_NO}-${BUILD_NUMBER}"
+    environment {
+        APP_NAME = "spring-docker-cicd"
+        RELEASE_NO = "1.0.2"
+        DOCKER_USER = "syadavalli78"
+
+        IMAGE_NAME = "${DOCKER_USER}/${APP_NAME}"
+        IMAGE_TAG = "${RELEASE_NO}-${BUILD_NUMBER}"
     }
 
-    stages{
+    stages {
 
-        stage("SCM checkout"){
-            steps{
-                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/syadavalli78/spring-docker-cicd.git']])
+        stage("SCM checkout") {
+            steps {
+                checkout scmGit(
+                    branches: [[name: '*/main']],
+                    extensions: [],
+                    userRemoteConfigs: [[
+                        url: 'https://github.com/syadavalli78/spring-docker-cicd.git'
+                    ]]
+                )
             }
         }
 
-        stage("Build Process"){
-            steps{
-                script{
-                    sh 'mvn clean install'
+        stage("Build Process") {
+            steps {
+                bat 'mvn clean install -DskipTests'
+            }
+        }
+
+        stage("Build Image") {
+            steps {
+                bat 'docker build -t %IMAGE_NAME%:%IMAGE_TAG% .'
+            }
+        }
+
+        stage("Deploy Image to Hub") {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'docker-hub-credentials',
+                        usernameVariable: 'DOCKER_USERNAME',
+                        passwordVariable: 'DOCKER_PASSWORD'
+                    )
+                ]) {
+                    bat '''
+                        @echo off
+
+                        echo Logging into Docker Hub...
+
+                        echo %DOCKER_PASSWORD% | docker login -u %DOCKER_USERNAME% --password-stdin
+
+                        docker push %IMAGE_NAME%:%IMAGE_TAG%
+
+                        docker logout
+                    '''
                 }
             }
         }
-
-        stage("Build Image"){
-            steps{
-                script{
-                    sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
-                }
-            }
-        }
-
-        stage("Deploy Image to Hub"){
-            steps{
-                withCredentials([string(credentialsId: 'dp', variable: 'dp')]) {
-                 sh 'docker login -u syadavalli78 -p ${dp}'
-                 sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
-                }
-            }
-        }
-
-
     }
 
-    post{
-        always{
-            emailext attachLog: true,
-            body: ''' <html>
-    <body>
-        <p>Build Status: ${BUILD_STATUS}</p>
-        <p>Build Number: ${BUILD_NUMBER}</p>
-        <p>Check the <a href="${BUILD_URL}">console output</a>.</p>
-    </body>
-</html>''', mimeType: 'text/html', replyTo: 'syadavalli4java@gmail.com', subject: 'Pipeline Status : ${BUILD_NUMBER}', to: 'syadavalli4java@gmail.com'
+    post {
 
+        always {
+            emailext(
+                attachLog: true,
+                body: """
+                    <html>
+                    <body>
+                        <h3>Jenkins Pipeline Status</h3>
+                        <p>Build Status: ${currentBuild.currentResult}</p>
+                        <p>Build Number: ${BUILD_NUMBER}</p>
+                        <p>Docker Image: ${IMAGE_NAME}:${IMAGE_TAG}</p>
+                        <p>
+                            Check the
+                            <a href="${BUILD_URL}">console output</a>.
+                        </p>
+                    </body>
+                    </html>
+                """,
+                mimeType: 'text/html',
+                replyTo: 'syadavalli4java@gmail.com',
+                subject: "Pipeline Status: ${BUILD_NUMBER} - ${currentBuild.currentResult}",
+                to: 'syadavalli4java@gmail.com'
+            )
         }
     }
 }
